@@ -98,9 +98,22 @@ const SPEICHER = "mitarbeit-v1";
 const WERTE = ["++", "+", "o", "-", "--"];
 const ANZEIGE = { "++": "++", "+": "+", "o": "o", "-": "–", "--": "––", "f": "fehlt" };
 const NOTE = { "++": 1, "+": 2, "o": 3, "-": 4, "--": 5 };
-const START_GRUPPEN = ["AES 7a", "AES 8a", "AES 9a", "AES 9b", "Mathe 7a", "Mathe 8a"];
+const START_GRUPPEN = ["AES 7a", "AES 8a", "AES 9ab", "Mathe 7a", "Mathe 8a"];
 
 let daten = laden();
+/* Einmalig: AES 9a und AES 9b zu einer gemeinsamen Gruppe „AES 9ab“ zusammenlegen (Namen und Einträge bleiben erhalten). */
+(function neunZusammenlegen() {
+  if (daten.neunAbZusammen) return;
+  const a = daten.gruppen.find(g => g.name === "AES 9a"), b = daten.gruppen.find(g => g.name === "AES 9b");
+  if (a && b) {
+    a.name = "AES 9ab"; a.sus = a.sus.concat(b.sus);
+    const ea = daten.eintraege[a.id] || (daten.eintraege[a.id] = {}), eb = daten.eintraege[b.id] || {};
+    for (const d in eb) ea[d] = Object.assign(ea[d] || {}, eb[d]);
+    delete daten.eintraege[b.id]; daten.gruppen = daten.gruppen.filter(g => g !== b);
+    if (daten.letzteGruppe === b.id) daten.letzteGruppe = a.id;
+  }
+  daten.neunAbZusammen = true; speichern();
+})();
 let ansicht = "stunde";
 let gruppeId = daten.letzteGruppe || (daten.gruppen[0] && daten.gruppen[0].id);
 let datum = heute();
