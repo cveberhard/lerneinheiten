@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Herleitung: Flächeninhalt des Trapezes</title>
+<style>
+:root{--hdr:#2D6E7E;--acc:#3D8E9F;--hl:#C8246A;--txt:#1C1C1A;--gry:#5A6475;--blue:#1F5F99}
+html,body{height:100%}
+body{margin:0;background:#fff;font-family:Calibri,Carlito,Arial,sans-serif;color:var(--txt)}
+#card{height:100vh;box-sizing:border-box;border:2px solid var(--acc);display:flex;flex-direction:column;overflow:hidden}
+.hd{background:var(--hdr);color:#fff;font-weight:bold;font-size:clamp(20px,3.2vh,32px);padding:1.4vh 28px}
+.bd{flex:1;display:flex;gap:24px;padding:12px 24px;min-height:0}
+.left{flex:1.5;min-width:0;display:flex;align-items:center}
+.right{flex:1;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+svg{display:block;width:100%;height:100%;max-height:100%}
+#cap{font-size:clamp(20px,3.6vh,34px);line-height:1.35}
+#form{white-space:nowrap;font-size:clamp(22px,4.2vh,40px);text-align:center;font-weight:bold}
+.btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+button{font:bold clamp(18px,3vh,28px) Calibri,Carlito,Arial,sans-serif;padding:1.2vh 22px;border-radius:10px;border:2px solid var(--hdr);background:#fff;color:var(--hdr)}
+button.main{background:var(--hdr);color:#fff}
+.fach{color:var(--blue);font-weight:bold}
+.f{opacity:0;transition:opacity .6s}.f.on{opacity:1}
+.fr{display:inline-block;vertical-align:middle;text-align:center;font-size:.8em;line-height:1}
+.fr span{display:block;padding:0 4px}.fr span:first-child{border-bottom:3px solid #1C1C1A}
+</style></head><body>
+<div id="card"><div class="hd">Herleitung: Flächeninhalt des Trapezes</div><div class="bd"><div class="left">
+<svg viewBox="40 60 650 440" preserveAspectRatio="xMidYMid meet" font-family="Calibri,Carlito,Arial" font-size="32">
+ <!-- Original -->
+ <polygon points="60,270 390,270 335,105 115,105" fill="#CFE3F0" stroke="#2D6E7E" stroke-width="4" stroke-linejoin="round"/>
+ <line x1="115" y1="105" x2="115" y2="270" stroke="#1F5F99" stroke-width="3.5" stroke-dasharray="10 7"/>
+ <text x="128" y="198" font-weight="bold" fill="#1F5F99">h</text><text x="146" y="206" font-size="22" font-weight="bold" fill="#1F5F99">T</text>
+ <text x="225" y="310" text-anchor="middle" font-weight="bold" fill="#2D6E7E">a</text>
+ <text x="225" y="85" text-anchor="middle" font-weight="bold" fill="#2D6E7E">c</text>
+ <!-- Kopie -->
+ <polygon id="cp" points="60,270 390,270 335,105 115,105" fill="#F3C9DC" stroke="#C8246A" stroke-width="4" stroke-linejoin="round" opacity="0"/>
+ <!-- Beschriftung Parallelogramm -->
+ <g id="lab" class="f">
+  <text x="500" y="85" text-anchor="middle" font-weight="bold" fill="#C8246A">a</text>
+  <text x="500" y="310" text-anchor="middle" font-weight="bold" fill="#C8246A">c</text>
+  <path d="M60,330 v12 h550 v-12 M335,342 v14" fill="none" stroke="#1C1C1A" stroke-width="3"/>
+  <text x="335" y="392" text-anchor="middle" font-weight="bold">a + c</text>
+ </g>
+ <!-- Halbierung -->
+ <g id="half" class="f"><line x1="390" y1="270" x2="335" y2="105" stroke="#1C1C1A" stroke-width="4" stroke-dasharray="4 8"/>
+</g>
+</svg></div>
+<div class="right"><div id="cap"></div><div id="form"></div>
+<div class="btns"><button id="bk">Zurück</button><button id="nx" class="main">Weiter</button><button id="rs">Neu starten</button></div></div>
+</div></div>
+<script>
+const M=[362.5,187.5], cp=document.getElementById('cp'), lab=document.getElementById('lab'), half=document.getElementById('half');
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const steps=[
+ {t:'Das ist ein <span class="fach">Trapez</span> mit den Grundseiten a und c und der Höhe h<sub>T</sub>. Wie groß ist seine Fläche?',f:'',o:0,dy:215,ang:0,lab:0,half:0},
+ {t:'Wir nehmen ein zweites, <b>gleich großes</b> Trapez dazu.',f:'',o:1,dy:215,ang:0,lab:0,half:0},
+ {t:'Wir drehen es um 180 Grad.',f:'',o:1,dy:215,ang:180,lab:0,half:0},
+ {t:'Jetzt schieben wir es an den Schenkel. Die beiden Trapeze passen lückenlos zusammen.',f:'',o:1,dy:0,ang:180,lab:0,half:0},
+ {t:'Es entsteht ein <span class="fach">Parallelogramm</span> mit der Grundseite <b>a + c</b> und der Höhe h<sub>T</sub>.',f:'A = (a + c) · h<sub>T</sub>',o:1,dy:0,ang:180,lab:1,half:0},
+ {t:'Das Trapez ist nur <b>die Hälfte</b> des Parallelogramms.',f:'A = '+fr('1','2')+' · (a + c) · h<sub>T</sub>',o:1,dy:0,ang:180,lab:1,half:1},
+ {t:'Probe am Rasen: a = 6 m, c = 4 m, h<sub>T</sub> = 3 m.',f:'A = '+fr('1','2')+' · (6 + 4) · 3 = 15 m²',o:1,dy:0,ang:180,lab:1,half:1}
+];
+let cur=0, st={dy:215,ang:0}, raf;
+function draw(){cp.setAttribute('transform',`translate(0 ${st.dy}) rotate(${st.ang} ${M[0]} ${M[1]})`)}
+function go(n,instant){
+ cur=Math.max(0,Math.min(steps.length-1,n)); const s=steps[cur];
+ document.getElementById('cap').innerHTML=s.t; document.getElementById('form').innerHTML=s.f;
+ cp.setAttribute('opacity',s.o); lab.classList.toggle('on',!!s.lab); half.classList.toggle('on',!!s.half);
+ cancelAnimationFrame(raf);
+ if(instant){st={dy:s.dy,ang:s.ang};draw();return}
+ const from={...st},t0=performance.now(),D=1600;
+ (function f(t){let k=Math.min(1,(t-t0)/D);k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+  st.dy=from.dy+(s.dy-from.dy)*k; st.ang=from.ang+(s.ang-from.ang)*k; draw(); if(k<1)raf=requestAnimationFrame(f)})(t0);
+}
+nx.onclick=()=>go(cur+1); bk.onclick=()=>go(cur-1); rs.onclick=()=>{st={dy:215,ang:0};go(0,true)};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+go(+(location.hash.slice(1))||0,true);
+</script></body></html>
