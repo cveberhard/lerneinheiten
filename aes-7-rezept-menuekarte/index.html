@@ -21,7 +21,7 @@ body { font-family: Calibri, 'Segoe UI', Arial, sans-serif; background: var(--bg
 .phase-btn:hover  { border-color: var(--hdr); color: var(--hdr); }
 .phase-btn.active { background: var(--hdr); border-color: var(--hdr); color: var(--wht); }
 
-.phase-section { display: none; padding: 20px 16px 40px; max-width: 780px; margin: 0 auto; }
+.phase-section { display: none; padding: 20px 24px 40px; max-width: 1100px; margin: 0 auto; }
 .phase-section.active { display: block; }
 
 .section-header { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
@@ -52,14 +52,41 @@ body { font-family: Calibri, 'Segoe UI', Arial, sans-serif; background: var(--bg
 @media (max-width: 560px) { .nav-row { flex-direction: column; } }
 
 .app-header { position: static; } .nav-bar { top: 0; }
-body { font-size: 17px; } .word-step { font-size: 1rem; cursor: pointer; }
+body { font-size: 18px; } .word-step { font-size: 1rem; cursor: pointer; }
 .word-step input { width: 20px; height: 20px; margin-top: 3px; flex-shrink: 0; }
 .word-step input:checked ~ div:last-child { opacity: .45; }
-.help { background:#fff; border:2px solid var(--acc); border-radius:10px; margin:12px auto 0; max-width:748px; padding:8px 14px; }
+.help { background:#fff; border:2px solid var(--acc); border-radius:10px; margin:12px auto 0; max-width:1068px; padding:8px 14px; }
 .help summary { cursor:pointer; font-weight:700; color:var(--acc); }
 .help li { margin-left:20px; }
 .saved { font-size:.88rem; }
 
+
+/* ── feste Navigationsleiste unten ── */
+body { padding-bottom: 84px; }
+.nav-row { display: none; }
+.bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 200; background: var(--wht); border-top: 3px solid var(--hdr); box-shadow: 0 -3px 10px rgba(0,0,0,.18); display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; }
+.bottom-nav .btn { font-size: 1rem; padding: 12px 26px; min-width: 120px; }
+.bottom-nav .btn[hidden] { visibility: hidden; display: block; }
+.bottom-nav .step-info { font-weight: 700; color: var(--hdr); font-size: .95rem; text-align: center; }
+.bottom-nav .btn-primary { animation: puls 1.8s ease-in-out infinite; }
+@keyframes puls { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+/* ── Beispiel Rezept → Tabelle ── */
+.beispiel { background: #FFF; border: 2px solid var(--hdr); border-radius: 10px; padding: 14px 16px; margin-bottom: 16px; }
+.beispiel h3 { color: var(--hdr); font-size: 1.05rem; margin-bottom: 8px; }
+.beispiel .rez { background: #F4F4F0; border-radius: 6px; padding: 8px 12px; margin: 6px 0 10px; font-style: italic; }
+.beispiel table { border-collapse: collapse; width: 100%; margin: 6px 0; }
+.beispiel th, .beispiel td { border: 1.5px solid #888; padding: 5px 9px; text-align: left; vertical-align: top; }
+.beispiel th { background: var(--hdr); color: #fff; }
+.beispiel td.leer { background: #FFF9C4; }
+.beispiel .falsch { color: #B00020; font-weight: 700; } .beispiel .richtig { color: #1B7A2B; font-weight: 700; }
+.beispiel details { margin-top: 8px; } .beispiel summary { cursor: pointer; font-weight: 700; color: var(--hdr); }
+.reihenfolge { background: #FFF3E0; border: 2px solid #E65100; border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; font-size: .95rem; }
+.reihenfolge strong { color: #BF360C; }
+.beispiel .drei { display: grid; grid-template-columns: 1fr 1.5fr 1fr; gap: 12px; align-items: start; }
+.beispiel .spalte { border: 1.5px solid #B0BEC5; border-radius: 8px; padding: 8px 10px; background: #FAFAFA; }
+.beispiel .spalte h4 { color: var(--hdr); font-size: .88rem; margin-bottom: 6px; }
+.beispiel .spalte p { margin: 4px 0; font-size: .88rem; } .beispiel .spalte table { font-size: .82rem; }
+@media (max-width: 700px) { .beispiel .drei { grid-template-columns: 1fr; } }
 </style></head><body>
 <div class="app-header"><div class="title">Rezeptblatt und Menükarte in Word</div><div class="sub">AES Klasse 7 · Schloss-Realschule</div></div><div class="nav-bar">
 <button class="phase-btn active" onclick="showPhase(0)">Start</button>
@@ -71,7 +98,8 @@ body { font-size: 17px; } .word-step { font-size: 1rem; cursor: pointer; }
 <button class="phase-btn" onclick="showPhase(6)">6 Menükarte</button>
 <button class="phase-btn" onclick="showPhase(7)">7 Abgabe</button>
 </div><details class="help"><summary>Hilfe: Wenn etwas schiefgeht</summary><ul><li><strong>Etwas ist weg oder falsch:</strong> Klicke oben auf den gebogenen Pfeil nach links (Rückgängig). Das geht auch mit Strg und Z.</li><li><strong>Zeile markieren:</strong> dreimal schnell hineinklicken.</li><li><strong>Ein Wort markieren:</strong> zweimal schnell darauf klicken.</li><li><strong>Fett:</strong> im Reiter Start auf das fette F klicken. Noch ein Klick schaltet Fett aus.</li><li><strong>Neue Zeile:</strong> Enter. Vorher nichts markiert lassen.</li></ul></details>
-<section class="phase-section active" id="phase0"><div class="section-header"><div class="badge">0</div><div class="section-title"><h2>Los geht’s</h2><div class="meta">Hake jeden Schritt ab.</div></div></div><div class="word-box">
+<section class="phase-section active" id="phase0"><div class="section-header"><div class="badge">0</div><div class="section-title"><h2>Los geht’s</h2><div class="meta">Hake jeden Schritt ab.</div></div></div><div class="reihenfolge"><strong>Wichtig: Erst alles eintragen, dann formatieren.</strong><br>Teil 1 bis 3: Du tippst nur. Alle Texte und beide Tabellen werden komplett ausgefüllt. Es sieht noch unschön aus, das ist richtig.<br>Erst in <strong>Teil 4</strong> machst du alles fett und größer.</div>
+<div class="word-box">
 <p class="word-section">Word öffnen und sofort speichern</p><ul class="word-steps">
 <li><label class="word-step"><input type="checkbox" data-k="0"><div class="word-step-nr">1</div><div>Öffne Word.</div></label></li>
 <li><label class="word-step"><input type="checkbox" data-k="1"><div class="word-step-nr">2</div><div>Klicke auf <span class="word-click">Neues leeres Dokument</span>.</div></label></li>
@@ -81,7 +109,8 @@ body { font-size: 17px; } .word-step { font-size: 1rem; cursor: pointer; }
 </ul>
 <div class="word-tip">Speichere nach jedem Teil: Halte Strg gedrückt und drücke S.</div>
 </div><div class="nav-row"><span></span><button class="btn btn-primary" onclick="showPhase(1)">Weiter</button></div></section>
-<section class="phase-section" id="phase1"><div class="section-header"><div class="badge">1</div><div class="section-title"><h2>Zuerst nur tippen: Titel und Grundinfos</h2><div class="meta">Hake jeden Schritt ab.</div></div></div><div class="word-box">
+<section class="phase-section" id="phase1"><div class="section-header"><div class="badge">1</div><div class="section-title"><h2>Zuerst nur tippen: Titel und Grundinfos</h2><div class="meta">Hake jeden Schritt ab.</div></div></div><div class="reihenfolge"><strong>Noch nicht formatieren.</strong> Erst alles eintragen, formatiert wird in Teil 4.</div>
+<div class="word-box">
 <p class="word-section">Noch nichts formatieren. Nach jeder Zeile Enter drücken.</p><ul class="word-steps">
 <li><label class="word-step"><input type="checkbox" data-k="5"><div class="word-step-nr">1</div><div>Tippe den Namen deines Gerichts. Das ist dein Titel.</div></label></li>
 <li><label class="word-step"><input type="checkbox" data-k="6"><div class="word-step-nr">2</div><div>Tippe: <em>1. Grundinformationen</em></div></label></li>
@@ -93,7 +122,8 @@ body { font-size: 17px; } .word-step { font-size: 1rem; cursor: pointer; }
 </ul>
 <div class="word-tip">Alles sieht noch gleich aus? Das ist richtig. Formatiert wird erst in Teil 4.</div>
 </div><div class="nav-row"><button class="btn btn-secondary" onclick="showPhase(0)">Zurück</button><button class="btn btn-primary" onclick="showPhase(2)">Weiter</button></div></section>
-<section class="phase-section" id="phase2"><div class="section-header"><div class="badge">2</div><div class="section-title"><h2>Tabelle Geräte herrichten ausfüllen</h2><div class="meta">Hake jeden Schritt ab.</div></div></div><div class="word-box">
+<section class="phase-section" id="phase2"><div class="section-header"><div class="badge">2</div><div class="section-title"><h2>Tabelle Geräte herrichten ausfüllen</h2><div class="meta">Hake jeden Schritt ab.</div></div></div><div class="reihenfolge"><strong>Noch nicht formatieren.</strong> Erst alles eintragen, formatiert wird in Teil 4.</div>
+<div class="word-box">
 <p class="word-section">Tabelle einfügen</p><ul class="word-steps">
 <li><label class="word-step"><input type="checkbox" data-k="12"><div class="word-step-nr">1</div><div>Klicke auf <span class="word-click">Einfügen</span> → <span class="word-click">Tabelle</span>.</div></label></li>
 <li><label class="word-step"><input type="checkbox" data-k="13"><div class="word-step-nr">2</div><div>Wähle <strong>2 Spalten und 5 Zeilen</strong>.</div></label></li>
@@ -113,7 +143,26 @@ body { font-size: 17px; } .word-step { font-size: 1rem; cursor: pointer; }
 </ul>
 <div class="word-tip">Hilfe beim Zuordnen. Zur Vorbereitung: Küchenschüssel, Küchenwaage, Messbecher. Zum Zerkleinern: Schneidebrett, Küchenmesser, Reibe, Pürierstab. Zur Zubereitung: Kochtopf, Pfanne, Backblech, Kochlöffel, Wender.</div>
 </div><div class="nav-row"><button class="btn btn-secondary" onclick="showPhase(1)">Zurück</button><button class="btn btn-primary" onclick="showPhase(3)">Weiter</button></div></section>
-<section class="phase-section" id="phase3"><div class="section-header"><div class="badge">3</div><div class="section-title"><h2>Tabelle Zutaten und Zubereitung ausfüllen</h2><div class="meta">Hake jeden Schritt ab.</div></div></div><div class="word-box">
+<section class="phase-section" id="phase3"><div class="section-header"><div class="badge">3</div><div class="section-title"><h2>Tabelle Zutaten und Zubereitung ausfüllen</h2><div class="meta">Hake jeden Schritt ab.</div></div></div><div class="reihenfolge"><strong>Noch nicht formatieren.</strong> Erst alles eintragen, formatiert wird in Teil 4.</div>
+<div class="beispiel"><h3>So wird aus dem Rezept die Tabelle (Beispiel Rührei)</h3>
+<div class="drei">
+<div class="spalte"><h4>1 · Vorher: So steht es im Rezept</h4>
+<p class="rez">4 Eier verquirlen, mit Salz und Pfeffer würzen. 1 EL Butter in der Pfanne erhitzen, die Eier hineingeben und stocken lassen. Mit 1 EL Schnittlauch bestreuen.</p></div>
+<div class="spalte"><h4>2 · Nachher: So steht es in deiner Tabelle</h4>
+<table><tr><th>Zutaten (mit Menge)</th><th>Zubereitung</th></tr>
+<tr><td>4 Eier</td><td>1. Eier in einer Schüssel verquirlen.</td></tr>
+<tr><td>Salz, Pfeffer</td><td>2. Die Eier mit Salz und Pfeffer würzen.</td></tr>
+<tr><td>1 EL Butter</td><td>3. Butter in der Pfanne erhitzen.</td></tr>
+<tr><td class="leer"></td><td>4. Eier in die Pfanne geben und stocken lassen.</td></tr>
+<tr><td>1 EL Schnittlauch</td><td>5. Rührei mit Schnittlauch bestreuen.</td></tr></table></div>
+<div class="spalte"><h4>3 · Darauf kommt es an</h4>
+<p><span class="falsch">Falsch:</span><br>links „Eier“ (ohne Menge), rechts „verquirlen“ (ohne Zutat und ohne Ort).</p>
+<p><span class="richtig">Richtig:</span><br>links „4 Eier“, rechts „1. Eier in einer Schüssel verquirlen.“ Ein ganzer Satz mit Nummer.</p>
+<p>Jede Zutat bekommt eine Zeile. Ein Schritt ohne neue Zutat steht rechts, die linke Zelle bleibt leer (gelb).</p></div>
+</div>
+<details><summary>Kleine Aufgabe: Warum ist die linke Zelle bei Schritt 4 leer? (Klicken zum Aufdecken)</summary><p>Bei Schritt 4 kommt keine neue Zutat dazu. Die Eier sind schon in Schritt 1 aufgeschrieben. Der Schritt steht trotzdem rechts, die linke Zelle bleibt leer.</p></details>
+</div>
+<div class="word-box">
 <p class="word-section">Überschrift tippen</p><ul class="word-steps">
 <li><label class="word-step"><input type="checkbox" data-k="23"><div class="word-step-nr">1</div><div>Klicke direkt unter die erste Tabelle.</div></label></li>
 <li><label class="word-step"><input type="checkbox" data-k="24"><div class="word-step-nr">2</div><div>Tippe: <em>3. Zubereitungsarbeiten</em> (drücke danach Enter)</div></label></li>
@@ -250,9 +299,13 @@ body { font-size: 17px; } .word-step { font-size: 1rem; cursor: pointer; }
 <li><label class="word-step"><input type="checkbox" data-k="106"><div class="word-step-nr">3</div><div>Gib die Ausdrucke und beide Word-Dateien ab.</div></label></li>
 </ul>
 </div><div class="nav-row"><button class="btn btn-secondary" onclick="showPhase(6)">Zurück</button><span></span></div></section>
+<div class="bottom-nav" id="bottomNav"><button class="btn btn-secondary" id="bnBack" onclick="showPhase(cur-1)">Zurück</button><span class="step-info" id="bnInfo"></span><button class="btn btn-primary" id="bnNext" onclick="showPhase(cur+1)">Weiter</button></div>
 <script>
-function showPhase(idx){document.querySelectorAll('.phase-section').forEach((s,i)=>s.classList.toggle('active',i===idx));
-document.querySelectorAll('.phase-btn').forEach((b,i)=>b.classList.toggle('active',i===idx));window.scrollTo({top:0,behavior:'smooth'});}
+let cur=0;const NPH=document.querySelectorAll('.phase-section').length;
+function showPhase(idx){if(idx<0||idx>=NPH)return;cur=idx;document.querySelectorAll('.phase-section').forEach((s,i)=>s.classList.toggle('active',i===idx));
+document.querySelectorAll('.phase-btn').forEach((b,i)=>b.classList.toggle('active',i===idx));window.scrollTo({top:0,behavior:'smooth'});upBar();}
+function upBar(){document.getElementById('bnBack').hidden=cur===0;document.getElementById('bnNext').hidden=cur===NPH-1;document.getElementById('bnInfo').textContent=(cur===NPH-1)?'Letzter Teil':'Teil '+(cur+1)+' von '+NPH+'. Wenn du fertig bist: Weiter';}
+upBar();
 const KEY='kl7-rezept-menuekarte';let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){}
 document.querySelectorAll('input[data-k]').forEach(c=>{c.checked=!!st[c.dataset.k];c.addEventListener('change',()=>{st[c.dataset.k]=c.checked;try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}});});
 </script></body></html>
