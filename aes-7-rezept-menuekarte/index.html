@@ -87,6 +87,12 @@ body { padding-bottom: 84px; }
 .beispiel .spalte h4 { color: var(--hdr); font-size: .88rem; margin-bottom: 6px; }
 .beispiel .spalte p { margin: 4px 0; font-size: .88rem; } .beispiel .spalte table { font-size: .82rem; }
 @media (max-width: 700px) { .beispiel .drei { grid-template-columns: 1fr; } }
+.karte { background: #fff; border: 3px double var(--hdr); border-radius: 6px; padding: 14px 10px; text-align: center; }
+.karte .k-titel { font-size: 1.5rem; font-weight: 700; color: var(--hdr); margin-bottom: 8px; }
+.karte .k-teil { font-size: 1.05rem; font-weight: 700; margin-top: 8px; }
+.karte .k-text { font-size: .95rem; }
+.karte .k-bild { margin: 10px auto 0; width: 60%; height: 54px; border: 1.5px dashed #888; border-radius: 4px; color: #888; font-size: .8rem; display: flex; align-items: center; justify-content: center; }
+.beispiel ul { margin: 4px 0 4px 18px; font-size: .88rem; }
 </style></head><body>
 <div class="app-header"><div class="title">Rezeptblatt und Menükarte in Word</div><div class="sub">AES Klasse 7 · Schloss-Realschule</div></div><div class="nav-bar">
 <button class="phase-btn active" onclick="showPhase(0)">Start</button>
@@ -95,8 +101,11 @@ body { padding-bottom: 84px; }
 <button class="phase-btn" onclick="showPhase(3)">3 Zutaten</button>
 <button class="phase-btn" onclick="showPhase(4)">4 Formatieren</button>
 <button class="phase-btn" onclick="showPhase(5)">5 Bild</button>
-<button class="phase-btn" onclick="showPhase(6)">6 Menükarte</button>
-<button class="phase-btn" onclick="showPhase(7)">7 Abgabe</button>
+<button class="phase-btn" onclick="showPhase(6)">6 Karte: Erklärung</button>
+<button class="phase-btn" onclick="showPhase(7)">7 Karte tippen</button>
+<button class="phase-btn" onclick="showPhase(8)">8 Karte formatieren</button>
+<button class="phase-btn" onclick="showPhase(9)">9 Karte Bild</button>
+<button class="phase-btn" onclick="showPhase(10)">10 Abgabe</button>
 </div><details class="help"><summary>Hilfe: Wenn etwas schiefgeht</summary><ul><li><strong>Etwas ist weg oder falsch:</strong> Klicke oben auf den gebogenen Pfeil nach links (Rückgängig). Das geht auch mit Strg und Z.</li><li><strong>Zeile markieren:</strong> dreimal schnell hineinklicken.</li><li><strong>Ein Wort markieren:</strong> zweimal schnell darauf klicken.</li><li><strong>Fett:</strong> im Reiter Start auf das fette F klicken. Noch ein Klick schaltet Fett aus.</li><li><strong>Neue Zeile:</strong> Enter. Vorher nichts markiert lassen.</li></ul></details>
 <section class="phase-section active" id="phase0"><div class="section-header"><div class="badge">0</div><div class="section-title"><h2>Los geht’s</h2><div class="meta">Hake jeden Schritt ab.</div></div></div><div class="reihenfolge"><strong>Wichtig: Erst alles eintragen, dann formatieren.</strong><br>Teil 1 bis 3: Du tippst nur. Alle Texte und beide Tabellen werden komplett ausgefüllt. Es sieht noch unschön aus, das ist richtig.<br>Erst in <strong>Teil 4</strong> machst du alles fett und größer.</div>
 <div class="word-box">
@@ -229,7 +238,31 @@ body { padding-bottom: 84px; }
 <li><label class="word-step"><input type="checkbox" data-k="61"><div class="word-step-nr">5</div><div>Speichere mit Strg und S.</div></label></li>
 </ul>
 </div><div class="nav-row"><button class="btn btn-secondary" onclick="showPhase(4)">Zurück</button><button class="btn btn-primary" onclick="showPhase(6)">Weiter</button></div></section>
-<section class="phase-section" id="phase6"><div class="section-header"><div class="badge">6</div><div class="section-title"><h2>Deine Menükarte</h2><div class="meta">Hake jeden Schritt ab.</div></div></div><div class="word-box">
+<section class="phase-section" id="phase6"><div class="section-header"><div class="badge">6</div><div class="section-title"><h2>Menükarte: Das erklärt dir die Karte</h2><div class="meta">Lies zuerst die Erklärung.</div></div></div><div class="beispiel"><h3>Erklärung: So entsteht deine Menükarte (Beispiel Rührei)</h3>
+<div class="drei">
+<div class="spalte"><h4>1 · Was steht auf die Karte?</h4>
+<ul><li><strong>Überschrift:</strong> Unser Menü</li>
+<li><strong>Vorspeise:</strong> ein kleines Gericht, das zum Hauptgericht passt, z. B. Tomatensalat oder eine Suppe.</li>
+<li><strong>Hauptgericht:</strong> das Gericht aus <u>deinem Rezept</u>. Schreibe den Namen genau so ab.</li>
+<li><strong>Ein Satz</strong> zum Hauptgericht (siehe Spalte 3).</li>
+<li><strong>Nachtisch:</strong> etwas Süßes, das dazu passt, z. B. Obstsalat.</li>
+<li><strong>Ein Bild</strong> zum Menü.</li></ul></div>
+<div class="spalte"><h4>2 · So sieht die fertige Karte aus</h4>
+<div class="karte"><div class="k-titel">Unser Menü</div>
+<div class="k-teil">Vorspeise</div><div class="k-text">Tomatensalat</div>
+<div class="k-teil">Hauptgericht</div><div class="k-text">Rührei mit Schnittlauch</div><div class="k-text"><em>Zart gestocktes Rührei aus frischen Eiern, mit Butter gebraten und mit Schnittlauch bestreut.</em></div>
+<div class="k-teil">Nachtisch</div><div class="k-text">Obstsalat</div>
+<div class="k-bild">Bild zum Menü</div></div>
+<p>Alles steht <strong>in der Mitte</strong> (zentriert) und auf <strong>einer Seite</strong>.</p></div>
+<div class="spalte"><h4>3 · Der Satz zum Hauptgericht</h4>
+<p>Der Satz sagt, was auf dem Teller liegt. Nimm die Zutaten aus deinem Rezept.</p>
+<p><span class="falsch">Falsch:</span><br>„Das ist lecker.“ (sagt nichts über die Zutaten)</p>
+<p><span class="richtig">Richtig:</span><br>„Zart gestocktes Rührei aus frischen Eiern, mit Butter gebraten und mit Schnittlauch bestreut.“</p>
+<p>Tipp: Nenne 2 bis 3 Zutaten und sage, wie sie zubereitet sind (gebraten, gebacken, gekocht).</p></div>
+</div></div>
+<div class="nav-row"><button class="btn btn-secondary" onclick="showPhase(5)">Zurück</button><button class="btn btn-primary" onclick="showPhase(7)">Weiter</button></div></section>
+<section class="phase-section" id="phase7"><div class="section-header"><div class="badge">7</div><div class="section-title"><h2>Menükarte: Zuerst nur tippen</h2><div class="meta">Hake jeden Schritt ab.</div></div></div><div class="reihenfolge"><strong>Erst alles eintragen, dann formatieren.</strong> Zuerst tippst du alle Zeilen der Menükarte. Erst danach machst du die Schrift größer und fett.</div>
+<div class="word-box">
 <p class="word-section">Neues Dokument anlegen</p><ul class="word-steps">
 <li><label class="word-step"><input type="checkbox" data-k="62"><div class="word-step-nr">1</div><div>Klicke auf <span class="word-click">Datei</span> → <span class="word-click">Neu</span> → <span class="word-click">Leeres Dokument</span>.</div></label></li>
 <li><label class="word-step"><input type="checkbox" data-k="63"><div class="word-step-nr">2</div><div>Klicke auf <span class="word-click">Datei</span> → <span class="word-click">Speichern unter</span>.</div></label></li>
@@ -248,6 +281,8 @@ body { padding-bottom: 84px; }
 <li><label class="word-step"><input type="checkbox" data-k="74"><div class="word-step-nr">9</div><div><em>Nachtisch</em></div></label></li>
 <li><label class="word-step"><input type="checkbox" data-k="75"><div class="word-step-nr">10</div><div>In die nächste Zeile: der Name deines Nachtischs. Drücke danach Enter.</div></label></li>
 </ul>
+</div><div class="nav-row"><button class="btn btn-secondary" onclick="showPhase(6)">Zurück</button><button class="btn btn-primary" onclick="showPhase(8)">Weiter</button></div></section>
+<section class="phase-section" id="phase8"><div class="section-header"><div class="badge">8</div><div class="section-title"><h2>Menükarte: Jetzt formatieren</h2><div class="meta">Hake jeden Schritt ab.</div></div></div><div class="word-box">
 <p class="word-section">Die Überschrift groß machen</p><ul class="word-steps">
 <li><label class="word-step"><input type="checkbox" data-k="76"><div class="word-step-nr">1</div><div>Klicke dreimal schnell auf <em>Unser Menü</em>. Die Zeile ist jetzt markiert.</div></label></li>
 <li><label class="word-step"><input type="checkbox" data-k="77"><div class="word-step-nr">2</div><div>Klicke im Reiter <span class="word-click">Start</span> in das Feld für die Schriftgröße. Tippe <strong>36</strong> und drücke Enter.</div></label></li>
@@ -267,6 +302,8 @@ body { padding-bottom: 84px; }
 <li><label class="word-step"><input type="checkbox" data-k="87"><div class="word-step-nr">4</div><div>Mache das Gleiche mit dem beschreibenden Satz.</div></label></li>
 <li><label class="word-step"><input type="checkbox" data-k="88"><div class="word-step-nr">5</div><div>Mache das Gleiche mit dem Nachtisch.</div></label></li>
 </ul>
+</div><div class="nav-row"><button class="btn btn-secondary" onclick="showPhase(7)">Zurück</button><button class="btn btn-primary" onclick="showPhase(9)">Weiter</button></div></section>
+<section class="phase-section" id="phase9"><div class="section-header"><div class="badge">9</div><div class="section-title"><h2>Menükarte: Bild einfügen und prüfen</h2><div class="meta">Hake jeden Schritt ab.</div></div></div><div class="word-box">
 <p class="word-section">Bild einfügen</p><ul class="word-steps">
 <li><label class="word-step"><input type="checkbox" data-k="89"><div class="word-step-nr">1</div><div>Du darfst ein Bild im Internet suchen. Speichere es wie in Teil 5.</div></label></li>
 <li><label class="word-step"><input type="checkbox" data-k="90"><div class="word-step-nr">2</div><div>Klicke in die leere Zeile ganz unten unter deinem Nachtisch.</div></label></li>
@@ -281,8 +318,8 @@ body { padding-bottom: 84px; }
 <li><label class="word-step"><input type="checkbox" data-k="97"><div class="word-step-nr">4</div><div>Speichere mit Strg und S.</div></label></li>
 </ul>
 <div class="word-tip">Etwas ist verrutscht oder verschwunden? Klicke auf Rückgängig (gebogener Pfeil nach links).</div>
-</div><div class="nav-row"><button class="btn btn-secondary" onclick="showPhase(5)">Zurück</button><button class="btn btn-primary" onclick="showPhase(7)">Weiter</button></div></section>
-<section class="phase-section" id="phase7"><div class="section-header"><div class="badge">7</div><div class="section-title"><h2>Prüfen und abgeben</h2><div class="meta">Hake jeden Schritt ab.</div></div></div><div class="word-box">
+</div><div class="nav-row"><button class="btn btn-secondary" onclick="showPhase(8)">Zurück</button><button class="btn btn-primary" onclick="showPhase(10)">Weiter</button></div></section>
+<section class="phase-section" id="phase10"><div class="section-header"><div class="badge">10</div><div class="section-title"><h2>Prüfen und abgeben</h2><div class="meta">Hake jeden Schritt ab.</div></div></div><div class="word-box">
 <p class="word-section">Rezeptblatt</p><ul class="word-steps">
 <li><label class="word-step"><input type="checkbox" data-k="98"><div class="word-step-nr">1</div><div>Titel, Vorbereitungszeit, Zubereitungszeit und Portionen sind da.</div></label></li>
 <li><label class="word-step"><input type="checkbox" data-k="99"><div class="word-step-nr">2</div><div>Die Tabelle Geräte herrichten ist ausgefüllt.</div></label></li>
@@ -298,7 +335,7 @@ body { padding-bottom: 84px; }
 <li><label class="word-step"><input type="checkbox" data-k="105"><div class="word-step-nr">2</div><div>Drucke beide: <span class="word-click">Datei</span> → <span class="word-click">Drucken</span>.</div></label></li>
 <li><label class="word-step"><input type="checkbox" data-k="106"><div class="word-step-nr">3</div><div>Gib die Ausdrucke und beide Word-Dateien ab.</div></label></li>
 </ul>
-</div><div class="nav-row"><button class="btn btn-secondary" onclick="showPhase(6)">Zurück</button><span></span></div></section>
+</div><div class="nav-row"><button class="btn btn-secondary" onclick="showPhase(9)">Zurück</button><span></span></div></section>
 <div class="bottom-nav" id="bottomNav"><button class="btn btn-secondary" id="bnBack" onclick="showPhase(cur-1)">Zurück</button><span class="step-info" id="bnInfo"></span><button class="btn btn-primary" id="bnNext" onclick="showPhase(cur+1)">Weiter</button></div>
 <script>
 let cur=0;const NPH=document.querySelectorAll('.phase-section').length;
