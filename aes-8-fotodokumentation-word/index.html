@@ -1,0 +1,241 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Word-Anleitung Fotodokumentation, AES Klasse 8</title><style>
+
+:root {
+  --hdr:  #2D6E7E;
+  --acc:  #C8246A;
+  --hl:   #E8789A;
+  --bg:   #EBF4F6;
+  --wht:  #FFFFFF;
+  --grey: #5A6475;
+  --dark: #1C1C1A;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Calibri, 'Segoe UI', Arial, sans-serif; background: var(--bg); color: var(--dark); font-size: 15px; line-height: 1.65; }
+
+.app-header { background: var(--hdr); color: var(--wht); padding: 14px 20px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+.app-header .title { font-size: 1.05rem; font-weight: 700; }
+.app-header .sub   { font-size: .8rem; opacity: .85; }
+
+.nav-bar { background: var(--wht); border-bottom: 2px solid var(--hl); display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 12px; position: sticky; top: 52px; z-index: 99; }
+.phase-btn { background: transparent; border: 2px solid var(--grey); border-radius: 20px; color: var(--grey); cursor: pointer; font-size: .78rem; font-weight: 600; padding: 4px 12px; transition: all .2s; }
+.phase-btn:hover  { border-color: var(--hdr); color: var(--hdr); }
+.phase-btn.active { background: var(--hdr); border-color: var(--hdr); color: var(--wht); }
+
+.phase-section { display: none; padding: 20px 24px 40px; max-width: 1100px; margin: 0 auto; }
+.phase-section.active { display: block; }
+
+.section-header { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+.badge { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; font-weight: 700; color: var(--wht); flex-shrink: 0; background: var(--hdr); }
+.badge.acc  { background: var(--acc); }
+.section-title h2  { font-size: 1.2rem; font-weight: 700; color: var(--hdr); }
+.section-title .meta { font-size: .82rem; color: var(--grey); }
+
+/* ── Word-Box ── */
+.word-box { background: #E3F2FD; border: 2px solid #1565C0; border-radius: 10px; padding: 16px 18px; margin-bottom: 16px; }
+.word-label { color: #1565C0; font-weight: 700; font-size: .88rem; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
+.word-section { font-weight: 700; color: #1565C0; font-size: .88rem; margin: 12px 0 6px; }
+.word-steps { list-style: none; display: flex; flex-direction: column; gap: 9px; margin: 0; padding: 0; }
+.word-step  { display: flex; align-items: flex-start; gap: 10px; font-size: .92rem; line-height: 1.5; }
+.word-step-nr { background: #1565C0; color: #fff; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 700; flex-shrink: 0; margin-top: 2px; }
+.word-key { display: inline-block; background: #fff; border: 1.5px solid #90CAF9; border-radius: 4px; color: #0D47A1; font-family: monospace; font-size: .83rem; font-weight: 700; padding: 1px 7px; }
+.key-pos  { font-size: .75rem; color: var(--grey); font-style: italic; }
+.word-click { display: inline-block; background: #BBDEFB; border-radius: 4px; color: #0D47A1; font-size: .83rem; font-weight: 700; padding: 1px 8px; }
+.word-tip { background: #FFF9C4; border-left: 3px solid #F9A825; border-radius: 4px; color: #4A3000; font-size: .84rem; margin-top: 10px; padding: 7px 11px; }
+.word-divider { border: none; border-top: 1px dashed #90CAF9; margin: 10px 0; }
+
+.nav-row { display: flex; gap: 12px; justify-content: space-between; margin-top: 28px; }
+.btn { border: none; border-radius: 24px; cursor: pointer; font-family: inherit; font-size: .88rem; font-weight: 700; padding: 9px 24px; transition: opacity .15s, transform .1s; }
+.btn:hover { opacity: .87; transform: translateY(-1px); }
+.btn-primary   { background: var(--hdr); color: var(--wht); }
+.btn-secondary { background: var(--wht); border: 2px solid var(--hdr); color: var(--hdr); }
+
+@media (max-width: 560px) { .nav-row { flex-direction: column; } }
+
+.app-header { position: static; } .nav-bar { top: 0; }
+body { font-size: 18px; } .word-step { font-size: 1rem; cursor: pointer; }
+.word-step input { width: 20px; height: 20px; margin-top: 3px; flex-shrink: 0; }
+.word-step input:checked ~ div:last-child { opacity: .45; }
+.help { background:#fff; border:2px solid var(--acc); border-radius:10px; margin:12px auto 0; max-width:1068px; padding:8px 14px; }
+.help summary { cursor:pointer; font-weight:700; color:var(--acc); }
+.help li { margin-left:20px; }
+.saved { font-size:.88rem; }
+
+
+/* ── feste Navigationsleiste unten ── */
+body { padding-bottom: 84px; }
+.nav-row { display: none; }
+.bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 200; background: var(--wht); border-top: 3px solid var(--hdr); box-shadow: 0 -3px 10px rgba(0,0,0,.18); display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; }
+.bottom-nav .btn { font-size: 1rem; padding: 12px 26px; min-width: 120px; }
+.bottom-nav .btn[hidden] { visibility: hidden; display: block; }
+.bottom-nav .step-info { font-weight: 700; color: var(--hdr); font-size: .95rem; text-align: center; }
+.bottom-nav .btn-primary { animation: puls 1.8s ease-in-out infinite; }
+@keyframes puls { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+/* ── Beispiel Rezept → Tabelle ── */
+.beispiel { background: #FFF; border: 2px solid var(--hdr); border-radius: 10px; padding: 14px 16px; margin-bottom: 16px; }
+.beispiel h3 { color: var(--hdr); font-size: 1.05rem; margin-bottom: 8px; }
+.beispiel .rez { background: #F4F4F0; border-radius: 6px; padding: 8px 12px; margin: 6px 0 10px; font-style: italic; }
+.beispiel table { border-collapse: collapse; width: 100%; margin: 6px 0; }
+.beispiel th, .beispiel td { border: 1.5px solid #888; padding: 5px 9px; text-align: left; vertical-align: top; }
+.beispiel th { background: var(--hdr); color: #fff; }
+.beispiel td.leer { background: #FFF9C4; }
+.beispiel .falsch { color: #B00020; font-weight: 700; } .beispiel .richtig { color: #1B7A2B; font-weight: 700; }
+.beispiel details { margin-top: 8px; } .beispiel summary { cursor: pointer; font-weight: 700; color: var(--hdr); }
+.reihenfolge { background: #FFF3E0; border: 2px solid #E65100; border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; font-size: .95rem; }
+.reihenfolge strong { color: #BF360C; }
+.beispiel .drei { display: grid; grid-template-columns: 1fr 1.5fr 1fr; gap: 12px; align-items: start; }
+.beispiel .spalte { border: 1.5px solid #B0BEC5; border-radius: 8px; padding: 8px 10px; background: #FAFAFA; }
+.beispiel .spalte h4 { color: var(--hdr); font-size: .88rem; margin-bottom: 6px; }
+.beispiel .spalte p { margin: 4px 0; font-size: .88rem; } .beispiel .spalte table { font-size: .82rem; }
+@media (max-width: 700px) { .beispiel .drei { grid-template-columns: 1fr; } }
+.karte { background: #fff; border: 3px double var(--hdr); border-radius: 6px; padding: 14px 10px; text-align: center; }
+.karte .k-titel { font-size: 1.5rem; font-weight: 700; color: var(--hdr); margin-bottom: 8px; }
+.karte .k-teil { font-size: 1.05rem; font-weight: 700; margin-top: 8px; }
+.karte .k-text { font-size: .95rem; }
+.karte .k-bild { margin: 10px auto 0; width: 60%; height: 54px; border: 1.5px dashed #888; border-radius: 4px; color: #888; font-size: .8rem; display: flex; align-items: center; justify-content: center; }
+.beispiel ul { margin: 4px 0 4px 18px; font-size: .88rem; }
+</style></head><body>
+<div class="app-header"><div class="title">Fotodokumentation in Word</div><div class="sub">AES Klasse 8 · Schloss-Realschule</div></div><div class="nav-bar">
+<button class="phase-btn active" onclick="showPhase(0)">Start</button>
+<button class="phase-btn" onclick="showPhase(1)">1 Titel</button>
+<button class="phase-btn" onclick="showPhase(2)">2 Geräte</button>
+<button class="phase-btn" onclick="showPhase(3)">3 Tabelle</button>
+<button class="phase-btn" onclick="showPhase(4)">4 Formatieren</button>
+<button class="phase-btn" onclick="showPhase(5)">5 Fotos</button>
+<button class="phase-btn" onclick="showPhase(6)">6 Abgabe</button>
+</div><details class="help"><summary>Hilfe: Wenn etwas schiefgeht</summary><ul><li><strong>Etwas ist weg oder falsch:</strong> Klicke oben auf den gebogenen Pfeil nach links (Rückgängig). Das geht auch mit Strg und Z.</li><li><strong>Zeile markieren:</strong> dreimal schnell hineinklicken.</li><li><strong>Ein Wort markieren:</strong> zweimal schnell darauf klicken.</li><li><strong>Fett:</strong> im Reiter Start auf das fette F klicken. Noch ein Klick schaltet Fett aus.</li><li><strong>Neue Zeile:</strong> Enter. Vorher nichts markiert lassen.</li></ul></details>
+<section class="phase-section active" id="phase0"><div class="section-header"><div class="badge">0</div><div class="section-title"><h2>Los geht’s</h2><div class="meta">Hake jeden Schritt ab.</div></div></div><div class="reihenfolge"><strong>Wichtig: Erst alles eintragen, dann formatieren.</strong><br>Teil 1 bis 3: Du tippst nur. Es sieht noch unschön aus, das ist richtig.<br>In Teil 4 machst du alles schön, in Teil 5 kommen die Fotos.<br><strong>Was</strong> du schreibst, steht auf deinem Aufgabenblatt und deinem Rezeptblatt. Hier steht, <strong>wie</strong> du es in Word machst.</div><div class="word-box">
+<div class="word-tip"><strong>So liest du die Anleitung:</strong><br><strong>Klicke</strong> heißt: Du benutzt die <strong>Maus</strong>.<br><strong>Tippe</strong> heißt: Du benutzt die <strong>Tastatur</strong>. Der Text erscheint dort, wo der <strong>blinkende Strich</strong> steht.</div>
+<p class="word-section">A · Word öffnen</p><ul class="word-steps">
+<li><label class="word-step"><input type="checkbox" data-k="0"><div class="word-step-nr">1</div><div>Klicke unten auf das Word-Zeichen (blaues W). Word öffnet sich.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="1"><div class="word-step-nr">2</div><div>Klicke auf <span class="word-click">Neues leeres Dokument</span>.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="2"><div class="word-step-nr">3</div><div>Du siehst jetzt ein weißes Blatt. Oben links blinkt ein kleiner Strich. <strong>Noch nichts tippen.</strong></div></label></li>
+</ul>
+<p class="word-section">B · Zum ersten Mal speichern</p><ul class="word-steps">
+<li><label class="word-step"><input type="checkbox" data-k="3"><div class="word-step-nr">1</div><div>Klicke oben links auf <span class="word-click">Datei</span>.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="4"><div class="word-step-nr">2</div><div>Klicke auf <span class="word-click">Speichern unter</span>.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="5"><div class="word-step-nr">3</div><div>Klicke auf <span class="word-click">Durchsuchen</span>. Ein Fenster geht auf.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="6"><div class="word-step-nr">4</div><div>Suche den Ordner <strong>AES</strong>. Klicke ihn zweimal schnell an, bis er offen ist. In diesem Ordner speicherst du alle deine Dateien.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="7"><div class="word-step-nr">5</div><div>Klicke unten in das Feld <em>Dateiname</em>. Lösche den Text, der dort steht: Drücke die Taste <strong>Rücktaste</strong> (oben rechts, Pfeil nach links), bis das Feld leer ist.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="8"><div class="word-step-nr">6</div><div><strong>Jetzt tippst du:</strong> <em>Nachname_Vorname_Fotodokumentation</em> (Beispiel: <em>Meier_Anna_Fotodokumentation</em>). Der Unterstrich ist die Taste <strong>Umschalt</strong> und die Taste mit dem Minus.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="9"><div class="word-step-nr">7</div><div>Klicke auf <span class="word-click">Speichern</span>. Das Fenster geht zu.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="10"><div class="word-step-nr">8</div><div>Kontrolle: Oben in der Mitte steht jetzt dein Dateiname. Dann hat es geklappt.</div></label></li>
+</ul>
+<p class="word-section">C · Zwischendurch speichern</p><ul class="word-steps">
+<li><label class="word-step"><input type="checkbox" data-k="11"><div class="word-step-nr">1</div><div>Halte die Taste <strong>Strg</strong> unten links gedrückt.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="12"><div class="word-step-nr">2</div><div>Drücke dazu <strong>einmal</strong> die Taste <strong>S</strong>. Dann beide loslassen.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="13"><div class="word-step-nr">3</div><div>Es erscheint kein Fenster. Das ist richtig. Word hat gespeichert.</div></label></li>
+</ul>
+<div class="word-tip"><strong>Wann speicherst du?</strong> Immer wenn ein Teil fertig ist. Du siehst in dieser Anleitung den Schritt „Speichere mit Strg und S“.</div>
+<p class="word-section">D · Etwas ändern oder korrigieren</p><ul class="word-steps">
+<li><label class="word-step"><input type="checkbox" data-k="14"><div class="word-step-nr">1</div><div><strong>Falsch getippt?</strong> Klicke hinter den Fehler. Drücke die Taste <strong>Rücktaste</strong>. Sie löscht ein Zeichen links vom Strich. Tippe danach neu.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="15"><div class="word-step-nr">2</div><div><strong>Neue Zeile?</strong> Drücke die Taste <strong>Enter</strong>. Der blinkende Strich springt in die nächste Zeile.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="16"><div class="word-step-nr">3</div><div><strong>Etwas ist plötzlich weg?</strong> Klicke oben auf den gebogenen Pfeil nach links (<em>Rückgängig</em>). Der letzte Schritt kommt zurück.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="17"><div class="word-step-nr">4</div><div><strong>Du willst an einer anderen Stelle weitertippen?</strong> Klicke mit der Maus an diese Stelle. Dort blinkt jetzt der Strich.</div></label></li>
+</ul>
+<p class="word-section">E · Bereitlegen</p><ul class="word-steps">
+<li><label class="word-step"><input type="checkbox" data-k="18"><div class="word-step-nr">1</div><div>Aufgabenblatt, Rezeptblatt und Foto-Checkliste liegen neben dir.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="19"><div class="word-step-nr">2</div><div>Stelle dein iPad mit dieser Anleitung neben den Bildschirm. Du arbeitest in Word am PC.</div></label></li>
+</ul>
+</div></section>
+<section class="phase-section" id="phase1"><div class="section-header"><div class="badge">1</div><div class="section-title"><h2>Zuerst nur tippen: Titel und Grundinformationen</h2><div class="meta">Hake jeden Schritt ab.</div></div></div><div class="reihenfolge"><strong>Noch nicht formatieren.</strong> Erst alles eintragen, formatiert wird in Teil 4.</div><div class="word-box">
+<p class="word-section">Tippen. Nach jeder Zeile [Enter] drücken.</p><ul class="word-steps">
+<li><label class="word-step"><input type="checkbox" data-k="20"><div class="word-step-nr">1</div><div>Klicke in das weiße Blatt. Tippe deinen Titel.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="21"><div class="word-step-nr">2</div><div>Tippe: <em>Portionen:</em> und dahinter die Anzahl.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="22"><div class="word-step-nr">3</div><div>Tippe: <em>Vorbereitungszeit:</em> und dahinter die Minuten.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="23"><div class="word-step-nr">4</div><div>Tippe: <em>Gehzeit:</em> und dahinter die Minuten.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="24"><div class="word-step-nr">5</div><div>Tippe: <em>Backzeit und Temperatur:</em> und dahinter Minuten und Grad.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="25"><div class="word-step-nr">6</div><div>Speichere mit <span class="word-click">Strg</span> und <span class="word-click">S</span>.</div></label></li>
+</ul>
+<div class="word-tip">Die Zahlen findest du auf deinem Rezeptblatt. Das Grad-Zeichen ist die Umschalt-Taste und die Taste links oben neben der 1.</div>
+</div></section>
+<section class="phase-section" id="phase2"><div class="section-header"><div class="badge">2</div><div class="section-title"><h2>Geräte holen, Vorbereitung, Backofen</h2><div class="meta">Hake jeden Schritt ab.</div></div></div><div class="reihenfolge"><strong>Noch nicht formatieren.</strong> Erst alles eintragen, formatiert wird in Teil 4.</div><div class="beispiel"><h3>So sieht es aus (Beispiel Rührei)</h3><p><strong>Geräte holen:</strong> Pfanne, Schüssel, Schneebesen, Pfannenwender, Küchenschere.</p><p><strong>Vorbereitung:</strong> Ordnungstopf, Abtropfgestell, Abtrockentücher, Müllschüssel.</p><p><strong>Backofen:</strong> wird heute nicht gebraucht.</p></div><div class="word-box">
+<p class="word-section">Geräte holen</p><ul class="word-steps">
+<li><label class="word-step"><input type="checkbox" data-k="26"><div class="word-step-nr">1</div><div>Tippe: <em>Geräte holen:</em> und dahinter alle Geräte. Zwischen zwei Geräten steht ein Komma.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="27"><div class="word-step-nr">2</div><div>Wie viele Geräte du brauchst, steht auf deinem Aufgabenblatt.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="28"><div class="word-step-nr">3</div><div>Drücke <span class="word-click">Enter</span>.</div></label></li>
+</ul>
+<p class="word-section">Vorbereitung</p><ul class="word-steps">
+<li><label class="word-step"><input type="checkbox" data-k="29"><div class="word-step-nr">1</div><div>Tippe: <em>Vorbereitung: Ordnungstopf, Abtropfgestell, Abtrockentücher, Müllschüssel.</em></div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="30"><div class="word-step-nr">2</div><div>Drücke <span class="word-click">Enter</span>.</div></label></li>
+</ul>
+<p class="word-section">Backofen</p><ul class="word-steps">
+<li><label class="word-step"><input type="checkbox" data-k="31"><div class="word-step-nr">1</div><div>Tippe: <em>Backofen:</em> und dahinter, wann und wie heiß du vorheizt. Das steht auf deinem Rezeptblatt.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="32"><div class="word-step-nr">2</div><div>Drücke <span class="word-click">Enter</span>.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="33"><div class="word-step-nr">3</div><div>Speichere mit <span class="word-click">Strg</span> und <span class="word-click">S</span>.</div></label></li>
+</ul>
+</div></section>
+<section class="phase-section" id="phase3"><div class="section-header"><div class="badge">3</div><div class="section-title"><h2>Tabelle Zutaten, Arbeitsablauf, Foto</h2><div class="meta">Hake jeden Schritt ab.</div></div></div><div class="reihenfolge"><strong>Noch nicht formatieren.</strong> Erst alles eintragen, formatiert wird in Teil 4.</div><div class="beispiel"><h3>So sieht die Tabelle aus (Beispiel Rührei, nicht dein Rezept)</h3>
+<table><tr><th>Mengen und Zutaten</th><th>Arbeitsablauf</th><th>Foto</th></tr>
+<tr><td>4 Eier</td><td>Die Eier in einer Schüssel verquirlen.</td><td>Foto: Eier werden verquirlt</td></tr>
+<tr><td>1 EL Butter</td><td>Die Butter in der Pfanne erhitzen.</td><td>Foto: Butter in der Pfanne</td></tr>
+<tr><td class="leer"></td><td>Die Eier in die Pfanne geben und stocken lassen.</td><td>Foto: Ei in der Pfanne</td></tr></table>
+<p><span class="richtig">Richtig:</span> Das Tätigkeitswort steht am Satzende: „verquirlen“, „erhitzen“, „stocken lassen“.<br>Kommt keine neue Zutat dazu, bleibt die linke Zelle leer.</p></div><div class="word-box">
+<p class="word-section">Tabelle einfügen</p><ul class="word-steps">
+<li><label class="word-step"><input type="checkbox" data-k="34"><div class="word-step-nr">1</div><div>Klicke unter die Zeile <em>Backofen</em>. Drücke einmal <span class="word-click">Enter</span>.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="35"><div class="word-step-nr">2</div><div>Klicke auf <span class="word-click">Einfügen</span> → <span class="word-click">Tabelle</span>.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="36"><div class="word-step-nr">3</div><div>Wähle <strong>3 Spalten und 8 Zeilen</strong>.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="37"><div class="word-step-nr">4</div><div>Tippe in die erste Zeile: <em>Mengen und Zutaten</em>, <em>Arbeitsablauf</em>, <em>Foto</em>.</div></label></li>
+</ul>
+<p class="word-section">Ausfüllen</p><ul class="word-steps">
+<li><label class="word-step"><input type="checkbox" data-k="38"><div class="word-step-nr">1</div><div>Schreibe in jede Zeile <strong>einen</strong> Arbeitsschritt.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="39"><div class="word-step-nr">2</div><div>Links stehen die Zutaten mit Menge, die zu diesem Schritt gehören.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="40"><div class="word-step-nr">3</div><div>Die Spalte <em>Foto</em> bleibt noch leer.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="41"><div class="word-step-nr">4</div><div>Du brauchst mindestens <strong>9 Schritte</strong>. Drücke in der letzten Zelle die <span class="word-click">Tab</span>-Taste, dann kommt eine neue Zeile.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="42"><div class="word-step-nr">5</div><div>Speichere mit <span class="word-click">Strg</span> und <span class="word-click">S</span>.</div></label></li>
+</ul>
+</div></section>
+<section class="phase-section" id="phase4"><div class="section-header"><div class="badge">4</div><div class="section-title"><h2>Jetzt formatieren</h2><div class="meta">Hake jeden Schritt ab.</div></div></div><div class="word-box">
+<p class="word-section">Titel</p><ul class="word-steps">
+<li><label class="word-step"><input type="checkbox" data-k="43"><div class="word-step-nr">1</div><div>Klicke dreimal schnell auf den Titel.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="44"><div class="word-step-nr">2</div><div>Reiter <span class="word-click">Start</span>: Schriftgröße <strong>20</strong> eintippen und <span class="word-click">Enter</span> drücken.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="45"><div class="word-step-nr">3</div><div>Klicke auf das fette <span class="word-click">F</span>.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="46"><div class="word-step-nr">4</div><div>Klicke auf <span class="word-click">Zentrieren</span> (Linien in der Mitte).</div></label></li>
+</ul>
+<p class="word-section">Grundinformationen</p><ul class="word-steps">
+<li><label class="word-step"><input type="checkbox" data-k="47"><div class="word-step-nr">1</div><div>Markiere mit der Maus nur <em>Portionen:</em> und klicke auf <span class="word-click">F</span>.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="48"><div class="word-step-nr">2</div><div>Mache das Gleiche mit <em>Vorbereitungszeit:</em>, <em>Gehzeit:</em> und <em>Backzeit und Temperatur:</em></div></label></li>
+</ul>
+<p class="word-section">Zeilen und Tabelle</p><ul class="word-steps">
+<li><label class="word-step"><input type="checkbox" data-k="49"><div class="word-step-nr">1</div><div>Markiere nur <em>Geräte holen:</em> und klicke auf <span class="word-click">F</span>.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="50"><div class="word-step-nr">2</div><div>Mache das Gleiche mit <em>Vorbereitung:</em> und <em>Backofen:</em></div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="51"><div class="word-step-nr">3</div><div>Markiere die erste Zeile der Tabelle und klicke auf <span class="word-click">F</span>.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="52"><div class="word-step-nr">4</div><div>Fahre auf die Linie zwischen zwei Spalten, bis ein Doppelpfeil erscheint. Ziehe so, dass <em>Arbeitsablauf</em> breit genug ist.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="53"><div class="word-step-nr">5</div><div>Speichere mit <span class="word-click">Strg</span> und <span class="word-click">S</span>.</div></label></li>
+</ul>
+<div class="word-tip">Beim Formatieren drückst du <strong>nicht</strong> die Enter-Taste, solange Text markiert ist. Sonst verschwindet er. Dann klicke auf <strong>Rückgängig</strong>.</div>
+</div></section>
+<section class="phase-section" id="phase5"><div class="section-header"><div class="badge">5</div><div class="section-title"><h2>Fotos einfügen</h2><div class="meta">Hake jeden Schritt ab.</div></div></div><div class="word-box">
+<div class="word-tip">Deine Fotos müssen am PC sein. Deine Lehrerin zeigt dir, in welchem Ordner sie liegen.</div>
+<p class="word-section">Ein Foto pro Zeile</p><ul class="word-steps">
+<li><label class="word-step"><input type="checkbox" data-k="54"><div class="word-step-nr">1</div><div>Klicke in der ersten Schritt-Zeile in die Zelle <em>Foto</em>.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="55"><div class="word-step-nr">2</div><div>Klicke auf <span class="word-click">Einfügen</span> → <span class="word-click">Bilder</span> → <span class="word-click">Dieses Gerät</span>.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="56"><div class="word-step-nr">3</div><div>Wähle das Foto, das <strong>genau diesen Schritt</strong> zeigt. Klicke auf <span class="word-click">Einfügen</span>.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="57"><div class="word-step-nr">4</div><div>Foto zu groß? Klicke es an und ziehe einen <strong>Eckpunkt</strong> nach innen.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="58"><div class="word-step-nr">5</div><div>Mache das in jeder Zeile. Alle Fotos ungefähr gleich groß, <strong>keine Bildunterschrift</strong>.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="59"><div class="word-step-nr">6</div><div>Speichere mit <span class="word-click">Strg</span> und <span class="word-click">S</span>.</div></label></li>
+</ul>
+</div></section>
+<section class="phase-section" id="phase6"><div class="section-header"><div class="badge">6</div><div class="section-title"><h2>Prüfen und abgeben</h2><div class="meta">Hake jeden Schritt ab.</div></div></div><div class="word-box">
+<p class="word-section">Ist alles da?</p><ul class="word-steps">
+<li><label class="word-step"><input type="checkbox" data-k="60"><div class="word-step-nr">1</div><div>Titel und alle Grundinformationen.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="61"><div class="word-step-nr">2</div><div><em>Geräte holen</em>, <em>Vorbereitung</em> und <em>Backofen</em>.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="62"><div class="word-step-nr">3</div><div>Mindestens 9 Schritte mit Zutaten, Arbeitsablauf und Foto.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="63"><div class="word-step-nr">4</div><div>Auf mindestens zwei Fotos sieht man meine Hände.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="64"><div class="word-step-nr">5</div><div>Alles hat dieselbe Schriftart. Rot unterstrichene Wörter habe ich verbessert.</div></label></li>
+</ul>
+<p class="word-section">Abgeben</p><ul class="word-steps">
+<li><label class="word-step"><input type="checkbox" data-k="65"><div class="word-step-nr">1</div><div>Klicke auf <span class="word-click">Datei</span> → <span class="word-click">Drucken</span> und schau dir die Vorschau an. Alles auf einer Seite? Sonst mache die Fotos kleiner.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="66"><div class="word-step-nr">2</div><div>Speichere ein letztes Mal.</div></label></li>
+<li><label class="word-step"><input type="checkbox" data-k="67"><div class="word-step-nr">3</div><div>Drucke aus und gib den Ausdruck und deine Word-Datei ab.</div></label></li>
+</ul>
+</div></section>
+<div class="bottom-nav" id="bottomNav"><button class="btn btn-secondary" id="bnBack" onclick="showPhase(cur-1)">Zurück</button><span class="step-info" id="bnInfo"></span><button class="btn btn-primary" id="bnNext" onclick="showPhase(cur+1)">Weiter</button></div>
+<script>
+let cur=0;const NPH=document.querySelectorAll('.phase-section').length;
+function showPhase(idx){if(idx<0||idx>=NPH)return;cur=idx;document.querySelectorAll('.phase-section').forEach((s,i)=>s.classList.toggle('active',i===idx));
+document.querySelectorAll('.phase-btn').forEach((b,i)=>b.classList.toggle('active',i===idx));window.scrollTo({top:0,behavior:'smooth'});upBar();}
+function upBar(){document.getElementById('bnBack').hidden=cur===0;document.getElementById('bnNext').hidden=cur===NPH-1;document.getElementById('bnInfo').textContent=(cur===NPH-1)?'Letzter Teil':'Teil '+(cur+1)+' von '+NPH+'. Wenn du fertig bist: Weiter';}
+upBar();
+const KEY='kl8-fotodokumentation-word';let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){}
+document.querySelectorAll('input[data-k]').forEach(c=>{c.checked=!!st[c.dataset.k];c.addEventListener('change',()=>{st[c.dataset.k]=c.checked;try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}});});
+</script></body></html>
